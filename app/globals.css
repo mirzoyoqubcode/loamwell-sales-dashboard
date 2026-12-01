@@ -1,26 +1,335 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* Dark mode follows <html data-theme>, which an inline script sets before first paint. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-ui), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: var(--font-heading), var(--font-ui), system-ui, sans-serif;
+
+  --color-page: var(--page);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-text: var(--accent-text);
+  --color-focus: var(--focus);
+
+  --color-good: var(--good);
+  --color-good-text: var(--good-text);
+  --color-bad-text: var(--bad-text);
+  --color-warning: var(--warning);
+  --color-warning-text: var(--warning-text);
+  --color-serious: var(--serious);
+  --color-serious-text: var(--serious-text);
+  --color-critical: var(--critical);
+
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-ink: var(--sidebar-ink);
+  --color-sidebar-muted: var(--sidebar-muted);
+  --color-sidebar-hover: var(--sidebar-hover);
+  --color-sidebar-active: var(--sidebar-active);
+  --color-sidebar-line: var(--sidebar-line);
+  --color-celadon: var(--celadon);
+
+  --color-series-1: var(--series-1);
+  --color-series-2: var(--series-2);
+  --color-series-3: var(--series-3);
+  --color-series-prev: var(--series-prev);
+  --color-track: var(--track);
+
+  --shadow-pop: var(--pop-shadow);
+}
+
+/* Light tokens (also the no-JS default). Chart colors come from the validated dataviz palette. */
+:root {
+  color-scheme: light;
+  --page: #eef1ed;
+  --surface: #fcfcfb;
+  --surface-2: #f4f6f3;
+  --surface-3: #e8ece7;
+  --ink: #111814;
+  --ink-2: #47504b;
+  --muted: #5f6762;
+  --line: #e0e5df;
+  --line-strong: #c6cec7;
+
+  --accent: #1d5e4c;
+  --accent-hover: #174d3e;
+  --accent-ink: #ffffff;
+  --accent-soft: #e1f0e9;
+  --accent-text: #1a5c4a;
+  --focus: #1d6b56;
+
+  --good: #0ca30c;
+  --good-text: #006300;
+  --bad-text: #b83030;
+  --warning: #fab219;
+  --warning-text: #7f5300;
+  --serious: #ec835a;
+  --serious-text: #a2431c;
+  --critical: #d03b3b;
+
+  --sidebar: #12302a;
+  --sidebar-ink: #e7f0eb;
+  --sidebar-muted: #a3bcb1;
+  --sidebar-hover: rgb(255 255 255 / 0.06);
+  --sidebar-active: rgb(159 216 192 / 0.15);
+  --sidebar-line: rgb(255 255 255 / 0.09);
+  --celadon: #9fd8c0;
+
+  --series-1: #2a78d6;
+  --series-2: #eb6834;
+  --series-3: #1baf7a;
+  --series-prev: #a8afaa;
+  --series-1-wash: rgb(42 120 214 / 0.1);
+  /* Label ink inside a series fill, picked by the fill's luminance (higher contrast of white or near-black). */
+  --on-series-1: #ffffff;
+  --on-series-2: #0b0b0b;
+  --on-series-3: #0b0b0b;
+  --track: #dbe7f8;
+  --grid: #e3e7e2;
+  --axis: #c3c9c3;
+  --axis-text: #6a716c;
+
+  --pop-shadow: 0 16px 40px -12px rgb(17 24 20 / 0.22), 0 2px 6px rgb(17 24 20 / 0.06);
 }
 
 @media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  :root:where(:not([data-theme="light"])) {
+    color-scheme: dark;
+    --page: #0e1211;
+    --surface: #181c1a;
+    --surface-2: #1e2321;
+    --surface-3: #272d2a;
+    --ink: #eef2ef;
+    --ink-2: #c3cbc6;
+    --muted: #959d98;
+    --line: #2a302d;
+    --line-strong: #3d4541;
+    --accent: #8fd3b6;
+    --accent-hover: #a9dfc8;
+    --accent-ink: #0b2019;
+    --accent-soft: rgb(143 211 182 / 0.13);
+    --accent-text: #9fdcc2;
+    --focus: #9fdcc2;
+    --good-text: #3cc23c;
+    --bad-text: #f08484;
+    --warning-text: #f5c050;
+    --serious-text: #f29b78;
+    --sidebar: #0f241e;
+    --sidebar-ink: #e7f0eb;
+    --sidebar-muted: #93aba1;
+    --series-1: #3987e5;
+    --series-2: #d95926;
+    --series-3: #199e70;
+    --series-prev: #5c6560;
+    --series-1-wash: rgb(57 135 229 / 0.14);
+    --on-series-1: #0b0b0b;
+    --on-series-2: #0b0b0b;
+    --on-series-3: #0b0b0b;
+    --track: #20344d;
+    --grid: #262c29;
+    --axis: #3a423e;
+    --axis-text: #959d98;
+    --pop-shadow: 0 16px 40px -12px rgb(0 0 0 / 0.6), 0 2px 6px rgb(0 0 0 / 0.3);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #0e1211;
+  --surface: #181c1a;
+  --surface-2: #1e2321;
+  --surface-3: #272d2a;
+  --ink: #eef2ef;
+  --ink-2: #c3cbc6;
+  --muted: #959d98;
+  --line: #2a302d;
+  --line-strong: #3d4541;
+  --accent: #8fd3b6;
+  --accent-hover: #a9dfc8;
+  --accent-ink: #0b2019;
+  --accent-soft: rgb(143 211 182 / 0.13);
+  --accent-text: #9fdcc2;
+  --focus: #9fdcc2;
+  --good-text: #3cc23c;
+  --bad-text: #f08484;
+  --warning-text: #f5c050;
+  --serious-text: #f29b78;
+  --sidebar: #0f241e;
+  --sidebar-ink: #e7f0eb;
+  --sidebar-muted: #93aba1;
+  --series-1: #3987e5;
+  --series-2: #d95926;
+  --series-3: #199e70;
+  --series-prev: #5c6560;
+  --series-1-wash: rgb(57 135 229 / 0.14);
+  --on-series-1: #0b0b0b;
+  --on-series-2: #0b0b0b;
+  --on-series-3: #0b0b0b;
+  --track: #20344d;
+  --grid: #262c29;
+  --axis: #3a423e;
+  --axis-text: #959d98;
+  --pop-shadow: 0 16px 40px -12px rgb(0 0 0 / 0.6), 0 2px 6px rgb(0 0 0 / 0.3);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--page);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  ::selection {
+    background: color-mix(in srgb, var(--series-1) 28%, transparent);
+  }
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+  button,
+  [role="button"],
+  summary {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+  input,
+  select,
+  textarea {
+    font: inherit;
+  }
+  input[type="date"]::-webkit-calendar-picker-indicator {
+    opacity: 0.7;
+  }
+  [data-theme="dark"] input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: invert(1);
+  }
+}
+
+/* Recharts: let our own focus ring show on the chart surface, and keep text in UI tokens. */
+.recharts-wrapper .recharts-surface:focus {
+  outline: none;
+}
+.recharts-wrapper:has(.recharts-surface:focus-visible) {
+  outline: 2px solid var(--focus);
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+.recharts-text {
+  font-family: var(--font-sans);
+}
+
+@layer components {
+/* Native <dialog> drawers. */
+dialog.drawer {
+  margin: 0 0 0 auto;
+  height: 100dvh;
+  max-height: 100dvh;
+  width: min(460px, 100vw);
+  max-width: 100vw;
+  padding: 0;
+  border: 0;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--pop-shadow);
+  transition:
+    translate 220ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    overlay 220ms allow-discrete,
+    display 220ms allow-discrete;
+  translate: 0 0;
+}
+dialog.drawer[data-side="left"] {
+  margin: 0 auto 0 0;
+  width: min(300px, 86vw);
+  background: var(--sidebar);
+  color: var(--sidebar-ink);
+}
+dialog.drawer:not([open]) {
+  translate: 100% 0;
+}
+dialog.drawer[data-side="left"]:not([open]) {
+  translate: -100% 0;
+}
+@starting-style {
+  dialog.drawer[open] {
+    translate: 100% 0;
+  }
+  dialog.drawer[data-side="left"][open] {
+    translate: -100% 0;
+  }
+}
+dialog.drawer::backdrop {
+  background: rgb(10 20 16 / 0.42);
+  transition:
+    opacity 220ms,
+    overlay 220ms allow-discrete,
+    display 220ms allow-discrete;
+  opacity: 1;
+}
+dialog.drawer:not([open])::backdrop {
+  opacity: 0;
+}
+@starting-style {
+  dialog.drawer[open]::backdrop {
+    opacity: 0;
+  }
+}
+
+/* Popover menus (top layer). */
+[popover].menu {
+  margin: 0;
+  inset: auto;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  border-radius: 12px;
+  box-shadow: var(--pop-shadow);
+  padding: 6px;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after,
+  dialog.drawer,
+  dialog.drawer::backdrop {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (forced-colors: active) {
+  .status-dot,
+  .swatch {
+    forced-color-adjust: none;
+  }
 }
